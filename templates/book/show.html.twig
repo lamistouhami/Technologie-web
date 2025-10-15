@@ -1,0 +1,11 @@
+<h1 style="text-align:center;">Book</h1>
+
+<div style="text-align:center;">
+  <p><strong>Title of Book:</strong> {{ book.title }}</p>
+  <p><strong>Publication date:</strong> {{ book.publicationDate ? book.publicationDate|date('F j, Y H:i') : 'N/A' }}</p>
+  <p><strong>Author:</strong> {{ book.author.username }}</p>
+</div>
+
+<p style="text-align:center;">
+  <a href="{{ path('app_book_index') }}">back to list</a>
+</p>

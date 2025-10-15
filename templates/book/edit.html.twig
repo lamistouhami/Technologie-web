@@ -1,0 +1,12 @@
+<h1 style="text-align:center;">Update Book</h1>
+
+<div style="width: 300px; margin: 0 auto;">
+  {{ form_start(form) }}
+    {{ form_widget(form) }}
+    <button type="submit">Save</button>
+  {{ form_end(form) }}
+</div>
+
+<p style="text-align:center;">
+  <a href="{{ path('app_book_index') }}">back to list</a>
+</p>

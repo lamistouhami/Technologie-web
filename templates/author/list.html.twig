@@ -1,35 +1,27 @@
 <h1>Liste des auteurs</h1>
 
-{% if authors is defined and authors is not empty %}
-    <p>Nombre d'auteurs : {{ authors|length }}</p>
+<a href="{{ path('add_author') }}">➕ Ajouter un auteur</a>
 
-    {% set totalBooks = 0 %}
-    {% for a in authors %}
-        {% set totalBooks = totalBooks + a.nb_books %}
-    {% endfor %}
-    <p>Nombre total de livres : {{ totalBooks }}</p>
+<table border="1" cellpadding="8" cellspacing="0">
+    <tr>
+        <th>Photo</th>
+        <th>Nom</th>
+        <th>Email</th>
+        <th>Nb livres</th>
+        <th>Actions</th>
+    </tr>
 
-    <table border="1" cellpadding="8" cellspacing="0">
-        <tr>
-            <th>Photo</th>
-            <th>Nom</th>
-            <th>Email</th>
-            <th>Nombre de livres</th>
-            <th>Détails</th>
-        </tr>
+   {% for author in authors %}
+    <tr>
+        <td><img src="{{ asset(author.picture) }}" alt="{{ author.username }}" width="100"></td>
+        <td>{{ author.username|upper }}</td>
+        <td>{{ author.email|lower }}</td>
+        <td>{{ author.nbBooks }}</td>   {# ✅ camelCase au lieu de nb_books #}
+        <td>
+            <a href="{{ path('edit_author', {id: author.id}) }}">✏️ Edit</a> |
+            <a href="{{ path('delete_author', {id: author.id}) }}">🗑️ Delete</a>
+        </td>
+    </tr>
+{% endfor %}
 
-        {% for author in authors %}
-            <tr>
-                <td><img src="{{ asset(author.picture) }}" alt="{{ author.username }}" width="100"></td>
-                <td>{{ author.username|upper }}</td>
-                <td>{{ author.email|lower }}</td>
-                <td>{{ author.nb_books }}</td>
-                <td>
-                    <a href="{{ path('author_details', {id: author.id}) }}">Détails</a>
-                </td>
-            </tr>
-        {% endfor %}
-    </table>
-{% else %}
-    <p>Aucun auteur trouvé.</p>
-{% endif %}
+</table>
